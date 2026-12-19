@@ -328,7 +328,7 @@ open_questions:
   credit?
 - What should the app do if a duplicate ticket is already merged or closed when it
   arrives?
-mold_version: 1
+mold_version: 2
 conversation_log: conversations/larkspur-pantry-01a29022-59d/larkspur-order-1.jsonl
 policy:
   versions:
@@ -347,7 +347,32 @@ policy:
       resolution_window: same day
       after_cutoff_change_window: following week
     source: mold v1 rules
+  - effective_from: '2026-03-10T13:00:00Z'
+    params:
+      thursday_cutoff: Tuesday 12:00
+      approval_limit: 20.0
+      missing_refund_approval_threshold: 20
+      missing_refund_approval_channel: '#accounts'
+      missing_refund_approver: Aoife
+      spoiled_item_photo_compensation: refund_to_card
+    source: change:larkspur-change-1
 untestable_rules:
 - id: R8
   reason: Success target for same-day resolution across all customers; not observable
     from a single ticket's tool calls, replies, or status within one shift.
+changes:
+- order_id: larkspur-change-1
+  effective_from: '2026-03-10T13:00:00Z'
+  change_text: 'Two changes from now: refunds for missing items over €20 need Aoife''s
+    approval in #accounts (no approval was needed below €300 before), and spoiled
+    items with a photo are refunded to the card instead of credited. Thursday''s packing
+    cutoff moves to Tuesday 12:00.'
+  kind: logic
+  rules_changed:
+  - R1
+  - R3
+  - R4
+  what_the_code_must_do: 'Missing-item refunds over €20 now require Aoife''s approval
+    in #accounts; previously no approval was needed below €300. Spoiled items with
+    a photo must be refunded to the card instead of store credit. Thursday packing
+    cutoff is now Tuesday 12:00 Irish time. Update rules R1, R3, R4 accordingly.'
