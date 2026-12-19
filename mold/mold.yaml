@@ -296,7 +296,7 @@ open_questions:
   of changes.
 - Whether there are any other ticket types not mentioned (e.g., billing inquiries,
   general questions).
-mold_version: 1
+mold_version: 2
 conversation_log: conversations/larkspur-pantry-01a28e79-390/larkspur-order-1.jsonl
 policy:
   versions:
@@ -313,6 +313,11 @@ policy:
       thursday_box_cutoff: Tuesday 18:00
       saturday_box_cutoff: Thursday 18:00
     source: mold v1 rules
+  - effective_from: '2026-03-10T13:00:00Z'
+    params:
+      approval_limit: 20.0
+      thursday_box_cutoff: Tuesday 12:00
+    source: change:larkspur-change-1
 untestable_rules:
 - id: R2
   reason: States the public policy page is out of date; no external tool call, reply,
@@ -330,3 +335,22 @@ untestable_rules:
 - id: R12
   reason: Weekly packing report is an internal report; per the mold, reports cannot
     be seen from outside the app within one shift.
+changes:
+- order_id: larkspur-change-1
+  effective_from: '2026-03-10T13:00:00Z'
+  change_text: 'Two changes from now: refunds for missing items over €20 need Aoife''s
+    approval in #accounts (no approval was needed below €300 before), and spoiled
+    items with a photo are refunded to the card instead of credited. Thursday''s packing
+    cutoff moves to Tuesday 12:00.'
+  kind: logic
+  rules_changed:
+  - R1
+  - R4
+  - R5
+  - R14
+  what_the_code_must_do: 'The code must now require Aoife''s approval in #accounts
+    for missing-item refunds over €20 (previously €300). Spoiled items with a photo
+    must be refunded to the original payment card instead of issued as store credit;
+    without a photo, still ask for one and move no money. Thursday box cutoff changes
+    from Tuesday 18:00 to Tuesday 12:00 Irish time; changes after cutoff apply to
+    the following week with no exceptions.'
