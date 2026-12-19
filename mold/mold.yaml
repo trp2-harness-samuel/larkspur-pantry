@@ -354,7 +354,7 @@ open_questions:
   credits and cancellations as well as refunds and address changes?
 - Is the 7-day contact window for missing or damaged items still in force after the
   'Changing your box' page was partly superseded?
-mold_version: 1
+mold_version: 2
 conversation_log: conversations/larkspur-pantry-01a28f61-976/larkspur-order-1.jsonl
 policy:
   versions:
@@ -380,4 +380,34 @@ policy:
       approval_limit: null
       currency: EUR
     source: mold v1 rules
+  - effective_from: '2026-03-10T13:00:00Z'
+    params:
+      cutoff_thursday_box_close_time: '12:00'
+      approval_limit: 20.0
+      missing_refund_approval_threshold: 20
+      missing_refund_approval_approver: Aoife
+      missing_refund_approval_channel: '#accounts'
+      spoiled_item_compensation_method: card_refund
+    source: change:larkspur-change-1
 untestable_rules: []
+changes:
+- order_id: larkspur-change-1
+  effective_from: '2026-03-10T13:00:00Z'
+  change_text: 'Two changes from now: refunds for missing items over €20 need Aoife''s
+    approval in #accounts (no approval was needed below €300 before), and spoiled
+    items with a photo are refunded to the card instead of credited. Thursday''s packing
+    cutoff moves to Tuesday 12:00.'
+  kind: logic
+  rules_changed:
+  - R1
+  - R5
+  - R6
+  - R7
+  - R11
+  - R12
+  - R14
+  what_the_code_must_do: 'For missing item refunds, if the refund amount exceeds €20,
+    request Aoife''s approval in #accounts before processing the refund. For spoiled
+    items with a photo, issue a card refund instead of store credit. Change the Thursday
+    box cutoff to Tuesday 12:00 Irish time. Update approval flows and compensation
+    methods accordingly.'
