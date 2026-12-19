@@ -1,0 +1,8 @@
+{
+  "cmd": [
+    "{python}",
+    "-m",
+    "harness.runtime.agent_app"
+  ],
+  "kind": "generic-runtime"
+}
