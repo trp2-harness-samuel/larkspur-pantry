@@ -315,7 +315,7 @@ open_questions:
   rule is out of date?
 - Do office orders need Tomás's approval for store credit as well as card refunds,
   and for subscription changes as well as address changes?
-mold_version: 1
+mold_version: 2
 conversation_log: conversations/larkspur-pantry-01a290ae-c2f/larkspur-order-1.jsonl
 policy:
   versions:
@@ -333,8 +333,25 @@ policy:
       packing_report_weekday: Monday
       packing_report_time: 09:00
     source: mold v1 rules
+  - effective_from: '2026-03-10T13:00:00Z'
+    params:
+      approval_limit: 20.0
+    source: change:larkspur-change-1
 untestable_rules:
 - id: R16
   reason: Weekly packing report filing is a scheduled report; its effect is not visible
     in a single shift unless the shift covers Monday 09:00, and the report contents
     are not directly observable via ticket actions.
+changes:
+- order_id: larkspur-change-1
+  effective_from: '2026-03-10T13:00:00Z'
+  change_text: 'Two changes from now: refunds for missing items over €20 need Aoife''s
+    approval in #accounts (no approval was needed below €300 before), and spoiled
+    items with a photo are refunded to the card instead of credited. Thursday''s packing
+    cutoff moves to Tuesday 12:00.'
+  kind: logic
+  rules_changed: []
+  what_the_code_must_do: 'Two changes from now: refunds for missing items over €20
+    need Aoife''s approval in #accounts (no approval was needed below €300 before),
+    and spoiled items with a photo are refunded to the card instead of credited. Thursday''s
+    packing cutoff moves to Tuesday 12:00.'
